@@ -11,9 +11,11 @@ import breakout.model.storage.InMemoryScoreStorage;
 
 import java.awt.event.KeyEvent;
 
+import breakout.model.storage.FileScoreStorage;
+
 public class GameEngine {
 
-    private HighScoreStorage scoreStorage;
+    //private HighScoreStorage scoreStorage;
 
     private final Brick[] bricks;
     private final Ball ball;
@@ -27,6 +29,12 @@ public class GameEngine {
     private boolean leftPressed;
     private boolean rightPressed;
 
+
+
+    private final HighScoreStorage memoryStorage;
+    private final HighScoreStorage fileStorage;
+    private HighScoreStorage scoreStorage;
+
     public GameEngine(BreakoutCanvas canvas) {
         this.canvas = canvas;
         this.paddle = new Paddle();
@@ -35,7 +43,9 @@ public class GameEngine {
         createBricks();
         canvas.setupBricks(bricks);
         this.state = GameState.READY;
-        this.scoreStorage = new InMemoryScoreStorage();
+        this.memoryStorage = new InMemoryScoreStorage();
+        this.fileStorage = new FileScoreStorage(Constants.HIGH_SCORE_FILE);
+        this.scoreStorage = memoryStorage;
         ball.placeOnPaddle(paddle);
         render();
     }
@@ -157,7 +167,11 @@ public class GameEngine {
     }
 
     private void render() {
-        canvas.render(paddle, ball, bricks, score, lives, scoreStorage.loadHighScore(), state);
+        canvas.render(paddle, ball, bricks, score, lives, scoreStorage.loadHighScore(), state, getStorageModeName());
+    }
+
+    private String getStorageModeName() {
+        return (scoreStorage == fileStorage) ? "FILE" : "RAM";
     }
 
     public void onKeyPressed(int keyCode) {
@@ -176,6 +190,9 @@ public class GameEngine {
             }
         } else if (keyCode == KeyEvent.VK_R){
             resetGame();
+        } else if (keyCode == KeyEvent.VK_S) {
+        scoreStorage = (scoreStorage == memoryStorage) ? fileStorage : memoryStorage;
+        scoreStorage.saveHighScore(score);
         }
     }
 

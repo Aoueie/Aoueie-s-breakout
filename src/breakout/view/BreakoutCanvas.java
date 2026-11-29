@@ -94,7 +94,7 @@ public class BreakoutCanvas {
         }
     }
 
-    public void render(Paddle paddle, Ball ball, Brick[] brick, int score, int lives, int highScore, GameState state) {
+    public void render(Paddle paddle, Ball ball, Brick[] brick, int score, int lives, int highScore, GameState state, String storageMode) {
         paddleRect.setLocation(paddle.getX(), paddle.getY());
         ballGOval.setLocation(ball.getX(), ball.getY());
         for (int i = 0; i < Constants.BRICK_ROWS * Constants.BRICK_COLS; i++){
@@ -102,7 +102,8 @@ public class BreakoutCanvas {
         }
         scoreLabel.setLabel("score: " + score);
         livesLabel.setLabel("lives: " + lives);
-        highScoreLabel.setLabel("Highscore: " + highScore);
+        //highScoreLabel.setLabel("Highscore: " + highScore);
+        highScoreLabel.setLabel("High (" + storageMode + "): " + highScore);
         switch (state){
             case RUNNING:
                 messageLabel.setVisible(false);
