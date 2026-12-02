@@ -98,11 +98,14 @@ public class BreakoutCanvas {
         paddleRect.setLocation(paddle.getX(), paddle.getY());
         ballGOval.setLocation(ball.getX(), ball.getY());
         for (int i = 0; i < Constants.BRICK_ROWS * Constants.BRICK_COLS; i++){
+            if (brick[i].getMaxHitPoints() == 2 && brick[i].getHitPoints() == 1){
+                int row = 1 / Constants.BRICK_COLS;
+                this.bricksRect[i].setColor(BRICKS_COLOR[row]);
+            }
             bricksRect[i].setVisible(!brick[i].isDestroyed());
         }
         scoreLabel.setLabel("score: " + score);
         livesLabel.setLabel("lives: " + lives);
-        //highScoreLabel.setLabel("Highscore: " + highScore);
         highScoreLabel.setLabel("High (" + storageMode + "): " + highScore);
         switch (state){
             case RUNNING:
